@@ -27,24 +27,25 @@ The five data files finally packaged with this plugin and their SHA-256 values (
 
 | File | Bytes | SHA-256 |
 | --- | --- | --- |
-| `idsDict_SC.pdata` | 66,904 | `6a6300257ead63a406bb0aef54f51ad2ec1f8811c42c32c2473f533ed974c2ee` |
-| `idsDict_TC.pdata` | 126,239 | `079029a4832a94b6ab6e100a68f22d1a5a688c80d80e014765738855231c3b0f` |
-| `idsDict_JP.pdata` | 65,812 | `c84c89186a04b25e54a450fd9bd246f3fcb6f69738c82b9cbd0009ff39a8b3d8` |
-| `idsDict_KR.pdata` | 48,454 | `8f7a0dd42d37e1d1348a0658a40ec9c9f56f47a550ccca73dba4b406c5c4f429` |
-| `idsDict_Ext.pdata` | 676,600 | `037b5f48abb2ba5ffff43aaac65ce45968a07541bacaccbc661e59add0b43582` |
+| `idsDict_SC.pdata` | 72,265 | `29c1e2a8d819a0bb1ecc3148d0922dee8a818052b55f3d9aa3895e5a3133e0bb` |
+| `idsDict_TC.pdata` | 137,964 | `ab3fe3e245fea1a87f95ecd06e061c6b0af1dd7896cd4c6f18a4c7a3e6c013f5` |
+| `idsDict_JP.pdata` | 71,187 | `f7e41a2e65cf6a12170fbf5dc250147f9bc77447a684132809f2cd8cedea64ae` |
+| `idsDict_KR.pdata` | 52,472 | `9588f3d962465e717736af13870f1deae4c7ce14ed819d37ab53cb970bb69478` |
+| `idsDict_Ext.pdata` | 732,910 | `5b7138a9f6f2eb002fc6fd19db13e8f4be7440bcc066d3f1695e5e56fcb2daaa` |
 
-> The five hashes above are **byte-for-byte reproducible** with the generation script `split_ids_dict_by_lang.py` bundled in this repository: when writing `.pdata` files, the script pins the gzip header timestamp (`mtime=0`), so "the same `cjk-decomp.txt` + the same script" will yield files identical to the table above on any machine at any time. If you regenerate with an older version of the script (without the pinned timestamp), the data content (after decompression) is completely identical, but the gzip header will record the generation time, resulting in a different whole-file hash — treat the bytes listed in this table as authoritative.
+> The five hashes above are **byte-for-byte reproducible** with the generation script `split_ids_dict_by_lang.py` bundled in this repository: when writing `.pdata` files, the script pins the gzip header timestamp (`mtime=0`), so "the same `cjk-decomp.txt` + the same script" will yield files identical to the table above on any machine at any time. If you regenerate with an older version of the script (without the pinned timestamp, or without the structure normalization described in 1.2 item 4), the data content (after decompression) will differ, resulting in a different whole-file hash — treat the bytes listed in this table as authoritative.
 
 ### 1.2 Modifications made by this project to the original data (Apache-2.0 §4(b) notice)
 
 1. Parsed the original "character:type:component list" text into a nested component tree (formula).
 2. Mapped decomposition type codes (`a` / `d` / `s.*` / `w.*` / `ba` / `bd` / `lock` / `r.*` / `m.*` / `c`) to structural symbols (⿰ ⿱ ⿲ ⿳ ⿴ ⿵ ⿶ ⿷ ⿸ ⿹ ⿺ ⿻ ○ etc.).
 3. Recursively expanded intermediate components that are not in Unicode (five-digit numeric IDs); these are not kept as separate entries.
-4. Split the data into five data files by language / character set: `SC` (Simplified Chinese common), `TC` (Traditional Chinese common), `JP` (Japanese common), `KR` (Korean common), `Ext` (Extensions A/B/C/D, compatibility area, radicals and strokes, and rare characters).
-5. Normalized key names to uppercase hexadecimal code points (padded to 4 digits for the BMP).
-6. Repackaged everything into `.pdata` binary files using gzip compression + pickle serialization.
+4. **Normalized same-direction nested decompositions (structure flattening).** Because cjk-decomp uses a binary-recursive decomposition, a left-middle-right character is usually recorded as a same-direction nested `⿰` (e.g. 树 = `a(木, 对)`, with 对 = `a(又, 寸)`) and a top-middle-bottom character as a nested `⿱`; the top-level symbol alone therefore cannot distinguish "left-right" from "left-middle-right". When the outer symbol is `⿰` / `⿱` and one of its components is itself a same-direction binary decomposition made of complete components, that component is expanded by one level and the whole is flattened into `⿲` / `⿳` (e.g. 树 → `⿲木又寸`, 京 → `⿳亠口小`). Flattening is applied only when the result is exactly three non-nested components; otherwise the original formula is kept unchanged.
+5. Split the data into five data files by language / character set: `SC` (Simplified Chinese common), `TC` (Traditional Chinese common), `JP` (Japanese common), `KR` (Korean common), `Ext` (Extensions A/B/C/D, compatibility area, radicals and strokes, and rare characters).
+6. Normalized key names to uppercase hexadecimal code points (padded to 4 digits for the BMP).
+7. Repackaged everything into `.pdata` binary files using gzip compression + pickle serialization.
 
-All of the above modifications are format conversion and data organization only; no original decomposition relationships were added, removed, or altered.
+Items 1–7 are format conversion, data organization and structural normalization. The constituent parts of every character are preserved; the only change to the decomposition itself is that same-direction nested binary decompositions are re-expressed as ternary ones (`⿲` / `⿳`) so that the two structures can be told apart. No constituent part was added, removed or renamed.
 
 ---
 
@@ -53,7 +54,7 @@ All of the above modifications are format conversion and data organization only;
 - Project: EOD (拆字小组, "Explosive Ordnance Disposal "), repository https://github.com/3type/EOD
 - Use: the IDS structure reading and comparison functions in this project (get_formula / is_sibling / zi), as well as the parsing and structural-symbol mapping algorithms in the generation scripts, reference / adapt the implementation of that project.
 - License: as stated in the LICENSE file of the upstream repository.
-- Modifications: this project adapted and extended these implementations (multi-file merged loading, splitting by language, etc.).
+- Modifications: this project adapted and extended these implementations (multi-file merged loading, splitting by language, strict structure matching, etc.).
 - Note: the five idsDict\_\*.pdata files bundled with this project do not contain EOD's data; see Section 1 for the data provenance.
 
 ---
@@ -116,17 +117,17 @@ This plugin's IDS data does **not** use Unihan data; the `totalStrokes` field in
 
 | 文件 | 字节数 | SHA-256 |
 |---|---|---|
-| `idsDict_SC.pdata` | 66,904 | `6a6300257ead63a406bb0aef54f51ad2ec1f8811c42c32c2473f533ed974c2ee` |
-| `idsDict_TC.pdata` | 126,239 | `079029a4832a94b6ab6e100a68f22d1a5a688c80d80e014765738855231c3b0f` |
-| `idsDict_JP.pdata` | 65,812 | `c84c89186a04b25e54a450fd9bd246f3fcb6f69738c82b9cbd0009ff39a8b3d8` |
-| `idsDict_KR.pdata` | 48,454 | `8f7a0dd42d37e1d1348a0658a40ec9c9f56f47a550ccca73dba4b406c5c4f429` |
-| `idsDict_Ext.pdata` | 676,600 | `037b5f48abb2ba5ffff43aaac65ce45968a07541bacaccbc661e59add0b43582` |
+| `idsDict_SC.pdata` | 72,265 | `29c1e2a8d819a0bb1ecc3148d0922dee8a818052b55f3d9aa3895e5a3133e0bb` |
+| `idsDict_TC.pdata` | 137,964 | `ab3fe3e245fea1a87f95ecd06e061c6b0af1dd7896cd4c6f18a4c7a3e6c013f5` |
+| `idsDict_JP.pdata` | 71,187 | `f7e41a2e65cf6a12170fbf5dc250147f9bc77447a684132809f2cd8cedea64ae` |
+| `idsDict_KR.pdata` | 52,472 | `9588f3d962465e717736af13870f1deae4c7ce14ed819d37ab53cb970bb69478` |
+| `idsDict_Ext.pdata` | 732,910 | `5b7138a9f6f2eb002fc6fd19db13e8f4be7440bcc066d3f1695e5e56fcb2daaa` |
 
 > 上面 5 个哈希对本仓库附带的生成脚本 `split_ids_dict_by_lang.py` 可**逐字节复现**：
 > 该脚本写出 `.pdata` 时固定了 gzip 头部时间戳（`mtime=0`），因此「同一份 `cjk-decomp.txt`
 > + 同一脚本」在任何机器、任何时刻重新生成，都会得到与上表完全一致的文件。
-> 若你在旧版本脚本（未固定时间戳）下重新生成，数据内容（解压后）完全相同，
-> 但 gzip 头部会写入生成时刻，导致整文件哈希不同——以本表所列字节为准。
+> 若你在旧版本脚本下重新生成（未固定时间戳，或未做 1.2 第 4 条的结构归一化），
+> 数据内容（解压后）会不同，导致整文件哈希不同——以本表所列字节为准。
 
 ### 1.2 本项目对原始数据所做的修改（Apache-2.0 §4(b) 声明）
 
@@ -134,21 +135,31 @@ This plugin's IDS data does **not** use Unihan data; the `totalStrokes` field in
 2. 将分解类型码（`a` / `d` / `s.*` / `w.*` / `ba` / `bd` / `lock` / `r.*` / `m.*` / `c`）
    映射为结构符（⿰ ⿱ ⿲ ⿳ ⿴ ⿵ ⿶ ⿷ ⿸ ⿹ ⿺ ⿻ ○ 等）。
 3. 将不在 Unicode 中的中间构件（5 位数字编号）递归展开，不单独成条。
-4. 按语言 / 字集拆分为 5 个数据文件：`SC`（简体常用）、`TC`（繁体常用）、
+4. **对「同向嵌套」的二分分解做结构归一化（压平）。**
+   因 cjk-decomp 采用「二分递归」分解，左中右结构的字通常被记成同向嵌套的 `⿰`
+   （如 树 = `a(木, 对)`，对 = `a(又, 寸)`），上中下结构则记成嵌套的 `⿱`，
+   仅看顶层结构符无法区分「左右」与「左中右」。当外层为 `⿰` / `⿱`，
+   且其某个部件本身是由完整部件构成的同向二分分解时，该部件被展开一层，
+   整体压平为 `⿲` / `⿳`（如 树 → `⿲木又寸`、京 → `⿳亠口小`）。
+   仅当压平结果恰为 3 个「非嵌套」部件时执行，否则保留原 formula。
+5. 按语言 / 字集拆分为 5 个数据文件：`SC`（简体常用）、`TC`（繁体常用）、
    `JP`（日文常用）、`KR`（韩文常用）、`Ext`（扩展 A/B/C/D、兼容区、部首笔画及罕见字）。
-5. 键名统一为大写十六进制码位（BMP 补足 4 位）。
-6. 以 gzip 压缩 + pickle 序列化重新打包为 `.pdata` 二进制文件。
+6. 键名统一为大写十六进制码位（BMP 补足 4 位）。
+7. 以 gzip 压缩 + pickle 序列化重新打包为 `.pdata` 二进制文件。
 
-上述修改均为格式转换与数据组织，未新增、删减或改变原始分解关系本身。
+上述 1–7 项均为格式转换、数据组织与结构归一化。每个字的构成部件都被保留；
+对分解关系本身唯一的改动，是把「同向嵌套的二分分解」改写成三元形式（`⿲` / `⿳`），
+以便区分两种结构。未新增、删减或改名任何构成部件。
 
 ---
+
 ## 2. EOD / 拆字小组（代码与工具链）
 
 - 项目：EOD（拆字小组），仓库 https://github.com/3type/EOD
 - 用途：本项目 IDS 结构的读取与比对函数（get_formula / is_sibling / zi），
   以及生成脚本中的解析与结构符映射算法，参考 / 沿用了该项目的实现。
 - 许可证：以上游仓库 LICENSE 文件为准。
-- 修改说明：本项目对这些实现做了适配与扩展（多文件合并加载、按语言拆分等）。
+- 修改说明：本项目对这些实现做了适配与扩展（多文件合并加载、按语言拆分、结构严格匹配等）。
 - 说明：本项目随包的 5 个 idsDict_*.pdata 不含 EOD 的数据，数据来源见第 1 节。
 
 ---

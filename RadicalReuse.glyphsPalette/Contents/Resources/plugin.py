@@ -236,6 +236,14 @@ def is_sibling(ids_dict, xUni, yUni):
     result = [None, None, 'No Match']
     xGet = get_formula(ids_dict, xUni)
     yGet = get_formula(ids_dict, yUni)
+    # —— 结构严格一致（修正）——
+    # 顶层结构符必须完全相同，否则一律判为不同构：
+    #   ⿰ / ⿱（左右 / 上下，两部件）不会与 ⿲ / ⿳（左中右 / 上中下，三部件）互串，
+    #   包围、半包围等其它结构同理。
+    # 结构符不同即意味着部件数不同，因此这一步同时保证「部件数一致」，
+    # 无论调用方（参考字列表 / 生成参考字）是否事先做过结构过滤都成立。
+    if xGet[0] != yGet[0]:
+        return result
     xA, xB = xGet[1], xGet[2]
     yA, yB = yGet[1], yGet[2]
     if xA == yA:

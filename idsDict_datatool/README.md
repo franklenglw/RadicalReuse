@@ -51,6 +51,26 @@ python3 make_ids_from_cjkdecomp.py cjk-decomp.txt --out ./idsDict.pdata
 - 写出时固定了 gzip 头部时间戳（`mtime=0`），**同一源文件 + 同一脚本可逐字节复现**，
   产物哈希与 `THIRD_PARTY_NOTICES.md` 中列出的一致。
 
+## 结构归一化（改法 1）
+
+cjk-decomp 采用「二分递归」分解，左中右结构的字往往被记成**同向嵌套**的 `⿰`
+（如 树 = `a(木, 对)`、对 = `a(又, 寸)`），上中下结构则记成嵌套的 `⿱`；
+仅看顶层结构符，插件无法区分「左右」与「左中右」。脚本在生成时会把这些
+同向嵌套展开一层并**压平**：
+
+```
+[⿰, A, [⿰, B, C]]  ->  [⿲, A, B, C]
+[⿱, A, [⿱, B, C]]  ->  [⿳, A, B, C]
+```
+
+- 触发条件很窄：仅当外层为 `⿰` / `⿱`，且某部件本身是「由完整部件构成的同向二分分解」，
+  且压平后恰为 3 个非嵌套部件时才执行；否则原样保留。
+- 举例：树 → `⿲木又寸`、湖 → `⿲氵古月`、谢 → `⿲讠身寸`、例 → `⿲亻歹刂`、
+  京 → `⿳亠口小`、曼 → `⿳日罒又`、意 → `⿳立日心`。
+- 由此，`⿰` / `⿱`（两部件）与 `⿲` / `⿳`（三部件）在数据层被区分开，
+  插件据此筛选同构字时不会把「左中右 / 上中下」与「左右 / 上下」互串。
+- 已知残留：cjk-decomp 中以 `w`（内含）记录的字覆盖不到，**街、班** 等仍为 `⿴`。
+
 ## 许可与合规
 
 - 数据源 **CJK Decomposition Data**，原始编纂者 Gavin Grover，上游存档
@@ -59,7 +79,8 @@ python3 make_ids_from_cjkdecomp.py cjk-decomp.txt --out ./idsDict.pdata
 - 随插件分发时，请一并放入该许可证全文（从上游仓库的 `LICENSE` 文件复制，
   或取 <https://www.apache.org/licenses/LICENSE-2.0.txt>），文件名为
   `LICENSE-APACHE-2.0.txt`，与 `THIRD_PARTY_NOTICES.md` 一起放在插件包内。
-- 已按 Apache-2.0 §4(b) 在 `THIRD_PARTY_NOTICES.md` 中声明了本项目对原始数据所做的修改。
+- 已按 Apache-2.0 §4(b) 在 `THIRD_PARTY_NOTICES.md` 中声明了本项目对原始数据所做的修改
+  （含上面这条「结构归一化」）。
 
 ## 放入插件的位置
 
@@ -116,12 +137,26 @@ The split results (fully isomorphic with the EOD datatool's `idsDict.pdata`, and
 - Format: gzip + pickle; key = uppercase hexadecimal code point (BMP padded to 4 digits), value = `{'zi', 'formula', 'totalStrokes'}`.
 - The gzip header timestamp is pinned when writing (`mtime=0`), so **the same source file plus the same script reproduce byte-for-byte**, and the output hashes match those listed in `THIRD_PARTY_NOTICES.md`.
 
+## Structure Normalization (Method 1)
+
+cjk-decomp uses a binary-recursive decomposition, so a left-middle-right character is usually recorded as a **same-direction nested** `⿰` (e.g. 树 = `a(木, 对)`, 对 = `a(又, 寸)`), and a top-middle-bottom character as a nested `⿱`. From the top-level symbol alone the plugin cannot tell "left-right" from "left-middle-right". The script expands such same-direction nesting by one level and **flattens** it:
+
+```
+[⿰, A, [⿰, B, C]]  ->  [⿲, A, B, C]
+[⿱, A, [⿱, B, C]]  ->  [⿳, A, B, C]
+```
+
+- The trigger is deliberately narrow: it fires only when the outer symbol is `⿰` / `⿱`, one component is itself a same-direction binary decomposition made of complete components, and the flattened result is exactly three non-nested components; otherwise the original formula is kept.
+- Examples: 树 → `⿲木又寸`, 湖 → `⿲氵古月`, 谢 → `⿲讠身寸`, 例 → `⿲亻歹刂`, 京 → `⿳亠口小`, 曼 → `⿳日罒又`, 意 → `⿳立日心`.
+- As a result, `⿰` / `⿱` (two components) and `⿲` / `⿳` (three components) are separated at the data level, so the plugin never mixes "left-middle-right / top-middle-bottom" with "left-right / top-bottom" when filtering isomorphic characters.
+- Known residue: characters recorded in cjk-decomp with type `w` (surround) are not covered — e.g. **街, 班** remain `⿴`.
+
 ## License and Compliance
 
 - Data source: **CJK Decomposition Data**, original compiler Gavin Grover, upstream archive <https://github.com/amake/cjk-decomp>; the rights holder offers 6 licenses in parallel, and this project selects **Apache License 2.0**.
 - When distributing with the plugin, please also include the full text of that license (copy it from the upstream repository's `LICENSE` file, or fetch <https://www.apache.org/licenses/LICENSE-2.0.txt>), named `LICENSE-APACHE-2.0.txt`, placed inside the plugin bundle together with `THIRD_PARTY_NOTICES.md`.
-- Per Apache-2.0 §4(b), the modifications this project made to the original data are declared in `THIRD_PARTY_NOTICES.md`.
+- Per Apache-2.0 §4(b), the modifications this project made to the original data (including the "structure normalization" above) are declared in `THIRD_PARTY_NOTICES.md`.
 
 ## Where to Place Inside the Plugin
 
-Copy the 5 `.pdata` files under `idsDict_split/` into the plugin bundle's `dataset/` directory (sibling to the plugin's core `.py`). The plugin merges and loads all `idsDict*.pdata` at startup.
+Copy the 5 `.pdata` files under `idsDict_split/` to the plugin bundle's `dataset/` directory (sibling to the plugin's core `.py`). The plugin merges and loads all `idsDict*.pdata` at startup.

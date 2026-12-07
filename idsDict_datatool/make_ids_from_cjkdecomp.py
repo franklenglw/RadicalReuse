@@ -31,6 +31,15 @@ Decomposition Data 由 Gavin Grover 原始编译、amake 维护(then fork)，
     }
 最终以 gzip + pickle 写入 .pdata。
 
+结构压平(改法1)
+--------------------------------------------------------------------
+cjk-decomp 是「二分递归」分解，左中右 / 上中下常被记成同向的嵌套
+(如 树:a(木,对)，对:a(又,寸))。生成时会把外层直接部件中「与外层同向、
+且由完整部件构成」的二分汉字展开一层，再把同向嵌套压平:
+    [⿰, A, [⿰, B, C]]  ->  [⿲, A, B, C]
+    [⿱, A, [⿱, B, C]]  ->  [⿳, A, B, C]
+从而让左中右 / 上中下能被插件按顶层结构符正确区分。
+
 cjk-decomp 记录格式
 --------------------------------------------------------------------
 每行一条记录:   字:类型(部件,部件)
@@ -181,10 +190,44 @@ def repeat_compose(node, times, layout):
     return chain(U2FF0, [node] * times)
 
 
+def is_han_char(ch):
+    """是否为 CJK 表意文字(基本区 / 扩展 A 及以后 / 兼容区)，排除部首、笔画等符号。"""
+    if len(ch) != 1:
+        return False
+    o = ord(ch)
+    return (0x4E00 <= o <= 0x9FFF) or (0x3400 <= o <= 0x4DBF) \
+        or (0x20000 <= o <= 0x2FFFF) or (0xF900 <= o <= 0xFAFF)
+
+
+def _same_dir_leaves(node, idc):
+    """把 node 中所有「与外层同向」(结构符 == idc)的层完全展开，返回叶子部件列表；
+    遇到不同向的子块(或字符)则整体作为一个叶子保留。"""
+    if isinstance(node, list) and len(node) == 3 and node[0] == idc:
+        return (_same_dir_leaves(node[1], idc)
+                + _same_dir_leaves(node[2], idc))
+    return [node]
+
+
+def flatten_same_dir(f):
+    """同向嵌套压平(改法1):
+       [⿰, A, [⿰, B, C]] / [⿰, [⿰, A, B], C]  ->  [⿲, A, B, C]
+       [⿱, ...] 同理升为 [⿳, ...]
+    仅当压平后恰为 3 个「非嵌套」部件时执行，否则原样返回(保守，避免过度合并)。"""
+    if not isinstance(f, list) or len(f) != 3:
+        return f
+    idc = f[0]
+    if idc in (U2FF0, U2FF1):
+        leaves = _same_dir_leaves(f, idc)
+        if len(leaves) == 3 and all(not isinstance(x, list) for x in leaves):
+            return [(U2FF2 if idc == U2FF0 else U2FF3)] + leaves
+    return f
+
+
 def formula_for(code, parts, resolve):
     """把一条 cjk-decomp 记录转成 formula(嵌套列表)。
 
-    resolve(token) 用于把「中间分解」引用展开为子 formula，把字符原样返回。
+    resolve(token, parent_idc) 用于把「中间分解」引用或「与外层同向的二分汉字
+    部件」展开为子 formula，其余字符原样返回；parent_idc 为外层结构符(⿰/⿱)。
     返回 None 表示该记录不构成 IDS 结构(独体/单构件)，由调用方置 ['○', zi, zi]。
     """
     main = (code or "").split("/")[0].strip().lower()
@@ -198,20 +241,22 @@ def formula_for(code, parts, resolve):
             idc = U2FF0 if n == 2 else (U2FF2 if n == 3 else U2FF0)
         else:
             idc = U2FF1 if n == 2 else (U2FF3 if n == 3 else U2FF1)
-        nodes = [resolve(p) for p in parts]
-        return [idc] + nodes if n <= 3 else chain(idc, nodes)
+        nodes = [resolve(p, idc) for p in parts]
+        f = [idc] + nodes if n <= 3 else chain(idc, nodes)
+        # 同向嵌套压平：⿰里的同向子块合并为⿲，⿱同理合并为⿳
+        return flatten_same_dir(f)
 
     # 2) s* / w* —— 包围 / 内含
     if head in ("s", "w") and n >= 2:
-        return [surround_idc(main)] + [resolve(p) for p in parts]
+        return [surround_idc(main)] + [resolve(p, None) for p in parts]
 
     # 3) b(ba/bd) / lock —— 穿插 / 锁合
     if (head == "b" or main.startswith("lock")) and n >= 2:
-        return [U2FFB] + [resolve(p) for p in parts]
+        return [U2FFB] + [resolve(p, None) for p in parts]
 
     # 4) r* —— 重复 / 镜像(仅 1 个部件，需要重复成图形)
     if head == "r" and n == 1:
-        node = resolve(parts[0])
+        node = resolve(parts[0], None)
         times, layout = repeat_spec(main)
         return repeat_compose(node, times, layout)
 
@@ -261,22 +306,43 @@ def key_to_hex(ch):
 def build_ids_dict(records, unihan=None, solo_circle=True, verbose=True):
     unihan = unihan or {}
 
-    def resolve(token, depth=0, seen=frozenset()):
+    def resolve(token, parent=None, depth=0, seen=frozenset()):
         """把部件 token 解析成 formula 节点。
 
-        字符 -> 原样返回；中间分解(5 位数字) -> 递归展开成子 formula；
-        悬空 / 无法展开的中间分解 -> '○' 占位(保证 formula 每个元素
-        要么是结构符、要么是字符，插件侧不会拿到裸数字串)。
+        - 中间分解(5 位数字) -> 递归展开成子 formula，悬空则 '○' 占位
+          (保证 formula 每个元素要么是结构符、要么是字符，插件侧不拿到裸数字串)；
+        - 汉字部件：当它与外层同为「左右」(⿰) 或同为「上下」(⿱)，且自身
+          由 ≥2 个完整部件(汉字 / 中间分解)构成时，展开一层子 formula，
+          使外层同向嵌套能被 flatten_same_dir 压平成 ⿲ / ⿳(改法1)；
+        - 其余字符原样返回。
+        `parent` 为外层结构符：a/d 节点传 ⿰ / ⿱，其它情况传 None。
         """
         if depth > 32:
             return CIRCLE
+        if token in seen:
+            return token if not TYPE_NUM_RE.match(token) else CIRCLE
         if TYPE_NUM_RE.match(token):
-            if token not in records or token in seen:
+            if token not in records:
                 return CIRCLE
             code, parts = records[token]
             f = formula_for(code, parts,
-                            lambda t: resolve(t, depth + 1, seen | {token}))
+                            lambda t, p: resolve(t, p, depth + 1,
+                                                 seen | {token}))
             return f if f is not None else CIRCLE
+        rec = records.get(token)
+        if rec and len(token) == 1 and parent in (U2FF0, U2FF1):
+            code, parts = rec
+            head = (code or "").split("/")[0].strip().lower()[:1]
+            if (head in ("a", "d") and len(parts) >= 2
+                    and all(is_han_char(p) or TYPE_NUM_RE.match(p)
+                            for p in parts)):
+                idc2 = U2FF0 if head == "a" else U2FF1
+                if idc2 == parent:
+                    f = formula_for(code, parts,
+                                    lambda t, p: resolve(t, None, depth + 1,
+                                                         seen | {token}))
+                    if f is not None:
+                        return f
         return token
 
     ids_dict = {}
