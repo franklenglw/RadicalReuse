@@ -1,5 +1,5 @@
 # 部首复用
-
+视频地址：https://www.bilibili.com/video/BV1fgkRzGE4k/
 一个 Glyphs 3 插件：按汉字的部件结构（IDS）查找**同构字**，把参考字的笔画直接复制进当前编辑框，并可实时缩放、旋转、居中、变换与「折线化变体」。
 适合做中文字库时，从已有的字里「借」笔画部首来拼字——同结构的字，笔画部首形态往往可以直接复用。
 这个插件分免费版、单版（当前功能）和长期支持版（后期加的扩展功能）。
@@ -116,7 +116,7 @@
 
 - Glyphs 3（macOS）
 
-
+Video：https://www.bilibili.com/video/BV1fgkRzGE4k/
 
 # RadicalReuse
 
