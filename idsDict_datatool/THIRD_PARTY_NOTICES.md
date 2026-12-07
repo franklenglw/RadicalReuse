@@ -48,9 +48,9 @@ All of the above modifications are format conversion and data organization only;
 
 ---
 
-## 2. EOD / 拆字小组 (code and toolchain)
+## 2. EOD / 拆字小组 (Explosive Ordnance Disposal )
 
-- Project: EOD (拆字小组, "Character Splitting Group"), repository https://github.com/3type/EOD
+- Project: EOD (拆字小组, "Explosive Ordnance Disposal "), repository https://github.com/3type/EOD
 - Use: the IDS structure reading and comparison functions in this project (get_formula / is_sibling / zi), as well as the parsing and structural-symbol mapping algorithms in the generation scripts, reference / adapt the implementation of that project.
 - License: as stated in the LICENSE file of the upstream repository.
 - Modifications: this project adapted and extended these implementations (multi-file merged loading, splitting by language, etc.).
