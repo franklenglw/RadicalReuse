@@ -7,8 +7,8 @@
 ## 版本说明
 
 - **免费版**：已涵盖本插件的绝大部分功能，对于复用部首来造字已极为便利。
-- **单版（付费版）**：在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
-- **长期支持版（付费版）**：作者日常设计中频繁使用的小功能以及将来的扩展功能，一次购买，长期支持。
+- **单版（付费版,200元）**：在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
+- **长期支持版（付费版，500元）**：作者日常设计中频繁使用的小功能以及将来的扩展功能，一次购买，长期支持。
 
 付费版当前增加的功能不多，但很实用。可先使用免费版（长期有效）。
 如果愿意支持作者的开发，可扫码购买，留言备注上邮箱地址和机器ID，证书会发你的邮箱里。
@@ -125,8 +125,8 @@ A Glyphs 3 plugin: it finds **homomorphic glyphs** by the component structure (I
 ## Version Notes
 
 - **Free edition**: already covers the vast majority of this plugin's features, making radical reuse for creating characters extremely convenient.
-- **Single edition (paid)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
-- **Long-term Support edition (paid)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
+- **Single edition (paid,USD30)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
+- **Long-term Support edition (paid,USD80)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
 
 The paid editions currently add only a few features, but they are quite practical. You may start with the Free edition (valid long term). If you would like to support the author's development, scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
 
