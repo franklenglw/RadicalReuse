@@ -1,81 +1,83 @@
-Third-Party Notices
+# Third-Party Notices
 
-The IDS structural data files included with this plugin (RadicalReuse), specifically (idsDict_SC.pdata, idsDict_TC.pdata, idsDict_JP.pdata, idsDict_KR.pdata, idsDict_Ext.pdata), are generated from the third-party data listed below. This notice is distributed with the plugin in accordance with the terms of the chosen licenses.
-1. CJK Decomposition Data (cjk-decomp)
+The IDS structure data files bundled with this plugin (RadicalReuse) (`idsDict_SC.pdata`, `idsDict_TC.pdata`, `idsDict_JP.pdata`, `idsDict_KR.pdata`, `idsDict_Ext.pdata`) are generated from the third-party data listed below. This notice is distributed together with the plugin in accordance with the terms of the selected license.
 
-    Data Name: CJK Decomposition Data
+---
 
-    Original Compiler: Gavin Grover
+## 1. CJK Decomposition Data (cjk-decomp)
 
-    Upstream Archive: https://github.com/amake/cjk-decomp
+- Data name: CJK Decomposition Data
+- Original compiler: Gavin Grover
+- Upstream: https://github.com/amake/cjk-decomp
+- Upstream file: `cjk-decomp.txt` (UTF-8)
+- **License option adopted by this project: Apache License 2.0**
 
-    Upstream File: cjk-decomp.txt (UTF-8)
+> The rights holder offers this data under the following six licenses in parallel; a user may choose any one of them: Apache License 2.0, LGPL 3.0, Creative Commons BY-SA 3.0, MIT License, Open Data Commons Attribution License (ODC-By) v1.0, Eclipse Public License. This plugin selects and declares adoption of the **Apache License 2.0**. The full license text is provided in the bundled file `LICENSE-APACHE-2.0.txt`.
 
-    License Option Chosen for This Project: Apache License 2.0
+### 1.1 Identification of the data snapshot used
 
-    The original author provides this data in parallel under the following 6 licenses; users may choose any one of them:
-    Apache License 2.0, LGPL 3.0, Creative Commons BY-SA 3.0, MIT License,
-    Open Data Commons Attribution License (ODC-By) v1.0, Eclipse Public License.
-    This plugin selects and declares the use of Apache License 2.0.
-    The full text of the license can be found in the accompanying file LICENSE-APACHE-2.0.txt.
+To avoid confusion with later upstream versions, the exact file version actually used is pinned below:
 
-1.1 Identification of the Data Snapshot Used
+- File: `cjk-decomp.txt`
+- SHA-256: `5accf5661dd509d4bc5966afaeb7f763231a39f23b00acda89d6c040740b8ab6`
+- Date obtained: `2026-12-06`
+- Data size: approximately 74,751 character records (source file: 85,238 lines in total)
 
-To avoid confusion with subsequent upstream versions, the exact version of the file used is fixed below:
+The five data files finally packaged with this plugin and their SHA-256 values (for verifying that the distributed contents have not been altered):
 
-    File: cjk-decomp.txt
+| File | Bytes | SHA-256 |
+| --- | --- | --- |
+| `idsDict_SC.pdata` | 66,904 | `6a6300257ead63a406bb0aef54f51ad2ec1f8811c42c32c2473f533ed974c2ee` |
+| `idsDict_TC.pdata` | 126,239 | `079029a4832a94b6ab6e100a68f22d1a5a688c80d80e014765738855231c3b0f` |
+| `idsDict_JP.pdata` | 65,812 | `c84c89186a04b25e54a450fd9bd246f3fcb6f69738c82b9cbd0009ff39a8b3d8` |
+| `idsDict_KR.pdata` | 48,454 | `8f7a0dd42d37e1d1348a0658a40ec9c9f56f47a550ccca73dba4b406c5c4f429` |
+| `idsDict_Ext.pdata` | 676,600 | `037b5f48abb2ba5ffff43aaac65ce45968a07541bacaccbc661e59add0b43582` |
 
-    SHA-256: 5accf5661dd509d4bc5966afaeb7f763231a39f23b00acda89d6c040740b8ab6
+> The five hashes above are **byte-for-byte reproducible** with the generation script `split_ids_dict_by_lang.py` bundled in this repository: when writing `.pdata` files, the script pins the gzip header timestamp (`mtime=0`), so "the same `cjk-decomp.txt` + the same script" will yield files identical to the table above on any machine at any time. If you regenerate with an older version of the script (without the pinned timestamp), the data content (after decompression) is completely identical, but the gzip header will record the generation time, resulting in a different whole-file hash — treat the bytes listed in this table as authoritative.
 
-    Date Obtained: 2026-12-06
+### 1.2 Modifications made by this project to the original data (Apache-2.0 §4(b) notice)
 
-    Data Scale: Approximately 74,751 character records (the source file has a total of 85,238 lines)
+1. Parsed the original "character:type:component list" text into a nested component tree (formula).
+2. Mapped decomposition type codes (`a` / `d` / `s.*` / `w.*` / `ba` / `bd` / `lock` / `r.*` / `m.*` / `c`) to structural symbols (⿰ ⿱ ⿲ ⿳ ⿴ ⿵ ⿶ ⿷ ⿸ ⿹ ⿺ ⿻ ○ etc.).
+3. Recursively expanded intermediate components that are not in Unicode (five-digit numeric IDs); these are not kept as separate entries.
+4. Split the data into five data files by language / character set: `SC` (Simplified Chinese common), `TC` (Traditional Chinese common), `JP` (Japanese common), `KR` (Korean common), `Ext` (Extensions A/B/C/D, compatibility area, radicals and strokes, and rare characters).
+5. Normalized key names to uppercase hexadecimal code points (padded to 4 digits for the BMP).
+6. Repackaged everything into `.pdata` binary files using gzip compression + pickle serialization.
 
-The SHA-256 hashes of the 5 final packaged data files for this plugin (for verifying the integrity of the distributed content):
-File	Bytes	SHA-256
-idsDict_SC.pdata	66,904	6a6300257ead63a406bb0aef54f51ad2ec1f8811c42c32c2473f533ed974c2ee
-idsDict_TC.pdata	126,239	079029a4832a94b6ab6e100a68f22d1a5a688c80d80e014765738855231c3b0f
-idsDict_JP.pdata	65,812	c84c89186a04b25e54a450fd9bd246f3fcb6f69738c82b9cbd0009ff39a8b3d8
-idsDict_KR.pdata	48,454	8f7a0dd42d37e1d1348a0658a40ec9c9f56f47a550ccca73dba4b406c5c4f429
-idsDict_Ext.pdata	676,600	037b5f48abb2ba5ffff43aaac65ce45968a07541bacaccbc661e59add0b43582
+All of the above modifications are format conversion and data organization only; no original decomposition relationships were added, removed, or altered.
 
-    The hashes above can be reproduced byte-for-byte using the generation script split_ids_dict_by_lang.py included in this repository:
-    The script fixes the gzip header timestamp (mtime=0) when writing the .pdata files. Therefore, "the same cjk-decomp.txt + the same script" will generate files identical to the table above on any machine, at any time.
-    If regenerated under older versions of the script (without the fixed timestamp), the data content (when decompressed) will be identical, but the gzip header will record the generation time, resulting in a different overall file hash. The byte counts and hashes listed in this table shall be considered authoritative.
+---
 
-1.2 Modifications Made to the Original Data by This Project (Apache-2.0 §4(b) Notice)
+## 2. EOD / 拆字小组 (code and toolchain)
 
-    Parsed the original "character:type:component list" text into a nested component tree (formula).
+- Project: EOD (拆字小组, "Character Splitting Group"), repository https://github.com/3type/EOD
+- Use: the IDS structure reading and comparison functions in this project (get_formula / is_sibling / zi), as well as the parsing and structural-symbol mapping algorithms in the generation scripts, reference / adapt the implementation of that project.
+- License: as stated in the LICENSE file of the upstream repository.
+- Modifications: this project adapted and extended these implementations (multi-file merged loading, splitting by language, etc.).
+- Note: the five idsDict\_\*.pdata files bundled with this project do not contain EOD's data; see Section 1 for the data provenance.
 
-    Mapped decomposition type codes (a / d / s.* / w.* / ba / bd / lock / r.* / m.* / c) to structural IDCs (⿰ ⿱ ⿲ ⿳ ⿴ ⿵ ⿶ ⿷ ⿸ ⿹ ⿺ ⿻ ○, etc.).
+---
 
-    Recursively expanded intermediate components that are not in Unicode (5-digit numeric IDs), preventing them from becoming standalone entries.
+## 3. Basis for determining the coverage scope
 
-    Split into 5 data files by language/charset: SC (Simplified Chinese common), TC (Traditional Chinese common), JP (Japanese common), KR (Korean common), Ext (Extension A/B/C/D, compatibility zones, radicals/strokes, and rare characters).
+The coverage of the four files `SC` / `TC` / `JP` / `KR` is determined according to the following character set standards:
 
-    Standardized keys to uppercase hexadecimal code points (padded to 4 digits for BMP).
+- SC: GB 2312
+- TC: Big5
+- JP: JIS X 0208
+- KR: KS X 1001
 
-    Repackaged as .pdata binary files using gzip compression and pickle serialization.
+Character set standards themselves are not subject to copyright protection; this plugin uses them only as the basis for defining "common characters." Characters belonging to multiple character sets appear in multiple files (the duplicated content is identical).
 
-The modifications above are strictly format conversions and data organization; no original decomposition relationships were added, removed, or altered.
-2. Basis for Determining Inclusion Scope
+---
 
-The inclusion scope for the SC / TC / JP / KR files is determined based on the following character set standards:
+## 4. Third-party data not used (note)
 
-    SC: GB 2312
+This plugin's IDS data does **not** use Unihan data; the `totalStrokes` field in the `.pdata` files is currently 0, so no license obligations relating to Unicode data files are involved. If Unihan is later used to supply stroke counts, an additional attribution notice for Unicode, Inc. and its license terms must be added separately to this file.
 
-    TC: Big5
+---
 
-    JP: JIS X 0208
-
-    KR: KS X 1001
-
-The character set standards themselves are not subject to copyright protection; this plugin uses them merely as a basis for distinguishing "common characters". Shared characters belonging to multiple character sets will appear in multiple files (with identical duplicated content).
-3. Unused Third-Party Data (Notice)
-
-The IDS data in this plugin does not use Unihan data. The totalStrokes field in the .pdata files is currently 0, and therefore does not involve the licensing obligations of Unicode data files. If Unihan is used in the future to supplement stroke counts, an attribution notice for Unicode, Inc. and its license terms must be added to this file separately.
-
-This file is distributed with the plugin. If you have any questions regarding the licensing of this plugin, please refer to the accompanying LICENSE-APACHE-2.0.txt and the description in the upstream repository https://github.com/amake/cjk-decomp.
+*This file is distributed together with the plugin. If you have questions about the licensing of this plugin, please refer to the bundled* `LICENSE-APACHE-2.0.txt`*and the documentation of the upstream repository https://github.com/amake/cjk-decomp.*
 
 
 # 第三方数据归属声明 / Third-Party Notices
@@ -140,8 +142,18 @@ This file is distributed with the plugin. If you have any questions regarding th
 上述修改均为格式转换与数据组织，未新增、删减或改变原始分解关系本身。
 
 ---
+## 2. EOD / 拆字小组（代码与工具链）
 
-## 2. 收录范围的判定依据
+- 项目：EOD（拆字小组），仓库 https://github.com/3type/EOD
+- 用途：本项目 IDS 结构的读取与比对函数（get_formula / is_sibling / zi），
+  以及生成脚本中的解析与结构符映射算法，参考 / 沿用了该项目的实现。
+- 许可证：以上游仓库 LICENSE 文件为准。
+- 修改说明：本项目对这些实现做了适配与扩展（多文件合并加载、按语言拆分等）。
+- 说明：本项目随包的 5 个 idsDict_*.pdata 不含 EOD 的数据，数据来源见第 1 节。
+
+---
+
+## 3. 收录范围的判定依据
 
 `SC` / `TC` / `JP` / `KR` 四个文件的收录范围，依据下列字符集标准判定：
 
@@ -155,7 +167,7 @@ This file is distributed with the plugin. If you have any questions regarding th
 
 ---
 
-## 3. 未使用的第三方数据（说明）
+## 4. 未使用的第三方数据（说明）
 
 本插件的 IDS 数据**未**使用 Unihan 数据，`.pdata` 中的 `totalStrokes` 字段当前为 0，
 因此不涉及 Unicode 数据文件的许可义务。若日后改用 Unihan 补充笔画数，

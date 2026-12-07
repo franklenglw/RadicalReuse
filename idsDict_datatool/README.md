@@ -65,3 +65,63 @@ python3 make_ids_from_cjkdecomp.py cjk-decomp.txt --out ./idsDict.pdata
 
 把 `idsDict_split/` 下的 5 个 `.pdata` 复制到插件包的 `dataset/` 目录
 （与插件核心 `.py` 同级），插件启动时会自动合并加载全部 `idsDict*.pdata`。
+
+
+# idsDict Data Generation Kit (CJK Decomposition Data Edition)
+
+This directory is used to regenerate the `idsDict_*.pdata` data files used by the Glyphs plugin from the public **CJK Decomposition Data**, so the plugin can load them on demand by language / character set.
+
+## Directory Contents
+
+| File | Description |
+| --- | --- |
+| `cjk-decomp.txt` | Original data source (UTF-8), approx. 85,238 lines / 74,751 character records |
+| `split_ids_dict_by_lang.py` | **The script actually used to produce these 5 pdata files** (self-contained, no other files required) |
+| `make_ids_from_cjkdecomp.py` | "Combined single-file" version of the same algorithm (produces one `idsDict.pdata`), kept as a fallback |
+| `THIRD_PARTY_NOTICES.md` | Third-party data attribution notice (including the data snapshot used and the SHA-256 of the outputs) |
+| `idsDict_split/` | Generated results, 5 `.pdata` files, ready to drop into the plugin's `dataset/` directory |
+
+## Generation Commands
+
+`# 5 language / character-set split files (recommended)`\
+`python3 split_ids_dict_by_lang.py cjk-decomp.txt --outdir ./idsDict_split`\
+\
+`# Only count records per file, write nothing`\
+`python3 split_ids_dict_by_lang.py cjk-decomp.txt --dry-run`\
+\
+`# Optionally fill in stroke counts (requires Unihan_IRGSources.txt)`\
+`python3 split_ids_dict_by_lang.py cjk-decomp.txt \`\
+`    --outdir ./idsDict_split --unihan Unihan_IRGSources.txt`\
+\
+`# Override a language's character set with a custom list (one character or code point per line)`\
+`python3 split_ids_dict_by_lang.py cjk-decomp.txt --outdir out \`\
+`    --sc-list sc.txt --tc-list tc.txt --jp-list jp.txt --kr-list kr.txt`\
+\
+`# Combined single-file version (produces one idsDict.pdata)`\
+`python3 make_ids_from_cjkdecomp.py cjk-decomp.txt --out ./idsDict.pdata`
+
+## Output Notes
+
+The split results (fully isomorphic with the EOD datatool's `idsDict.pdata`, and consumed by the same reading code):
+
+| File | Coverage | Records |
+| --- | --- | --- |
+| `idsDict_SC.pdata` | Simplified Chinese common use (GB 2312) | 6,763 |
+| `idsDict_TC.pdata` | Traditional Chinese common use (Big5) | 13,061 |
+| `idsDict_JP.pdata` | Japanese common use (JIS X 0208) | 6,356 |
+| `idsDict_KR.pdata` | Korean common use (KS X 1001) | 4,620 |
+| `idsDict_Ext.pdata` | Extension A/B/C/D + Compatibility + radicals and strokes + rare characters | 58,340 |
+
+- Characters shared across languages (e.g. "一") are included in every language file they match; characters that cannot be assigned to any language character set are merged into the extended file.
+- Format: gzip + pickle; key = uppercase hexadecimal code point (BMP padded to 4 digits), value = `{'zi', 'formula', 'totalStrokes'}`.
+- The gzip header timestamp is pinned when writing (`mtime=0`), so **the same source file plus the same script reproduce byte-for-byte**, and the output hashes match those listed in `THIRD_PARTY_NOTICES.md`.
+
+## License and Compliance
+
+- Data source: **CJK Decomposition Data**, original compiler Gavin Grover, upstream archive <https://github.com/amake/cjk-decomp>; the rights holder offers 6 licenses in parallel, and this project selects **Apache License 2.0**.
+- When distributing with the plugin, please also include the full text of that license (copy it from the upstream repository's `LICENSE` file, or fetch <https://www.apache.org/licenses/LICENSE-2.0.txt>), named `LICENSE-APACHE-2.0.txt`, placed inside the plugin bundle together with `THIRD_PARTY_NOTICES.md`.
+- Per Apache-2.0 §4(b), the modifications this project made to the original data are declared in `THIRD_PARTY_NOTICES.md`.
+
+## Where to Place Inside the Plugin
+
+Copy the 5 `.pdata` files under `idsDict_split/` into the plugin bundle's `dataset/` directory (sibling to the plugin's core `.py`). The plugin merges and loads all `idsDict*.pdata` at startup.
