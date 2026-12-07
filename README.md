@@ -37,7 +37,7 @@
 ## 安装
 
 双击RadicalReuse.glyphsPlugin安装。
-
+到Releases中下载pdata文件，在插件的信息页中导入即可。
 
 ---
 
@@ -58,7 +58,7 @@
 
 ## 数据文件（dataset）
 
-`dataset/` 下存放多个 `idsDict_*.pdata`（gzip + pickle 格式的结构字典），插件启动时**逐个读取并合并**，支持按语言拆分、按需增删。
+`dataset/` 下存放多个 `idsDict_*.pdata`（gzip + pickle 格式的结构字典），插件启动时**逐个读取并合并**，支持按语言拆分、按需增删。pdata文件需单独到Releases中下载。
 
 | 文件 | 收录范围 | 字数 |
 | --- | --- | --- |
@@ -104,7 +104,7 @@
 ## 环境
 
 - Glyphs 3（macOS）
-- 读取外部字体原始轮廓需要 `fontTools`；缺失时自动回退到系统字体接口。
+
 
 
 # RadicalReuse
@@ -145,6 +145,7 @@ The paid editions currently add only a few features, but they are quite practica
 ## Installation
 
 Double-click RadicalReuse.glyphsPlugin to install.
+pdata files need to be downloaded separately in Releases and imported from plugin Infor page.
 
 ---
 
@@ -165,7 +166,7 @@ Double-click RadicalReuse.glyphsPlugin to install.
 
 ## Data Files (dataset)
 
-The `dataset/` folder holds one or more `idsDict_*.pdata` files (structure dictionaries in gzip + pickle format). At startup the plugin **reads and merges them one by one**, supporting splitting by language and on-demand addition/removal.
+The `dataset/` folder holds one or more `idsDict_*.pdata` files (structure dictionaries in gzip + pickle format). At startup the plugin **reads and merges them one by one**, supporting splitting by language and on-demand addition/removal. pdata files need to be downloaded separately in Releases.
 
 | File | Coverage | Characters |
 | --- | --- | --- |
@@ -209,4 +210,3 @@ To regenerate:
 ## Requirements
 
 - Glyphs 3 (macOS)
-- Reading the raw outlines of external fonts requires `fontTools`; when it is missing, the plugin automatically falls back to the system font interface.
