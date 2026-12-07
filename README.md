@@ -96,7 +96,7 @@
 - 分发时请随包附上 Apache-2.0 许可证全文（`LICENSE-APACHE-2.0.txt`）与本仓库的 `THIRD_PARTY_NOTICES.md`（含数据来源与「由文本改写为 pdata」的修改说明）。
 - 采用 Apache-2.0 后，插件源码可保持闭源，不受传染性许可约束。
 - 本项目在 IDS 结构的读取与比对函数（`get_eod_tools` 的 `get_formula` / `is_sibling` / `zi`）
-  上参考 / 沿用了 EOD（拆字小组，3type/EOD）的实现，EOD 为独立开源项目，遵循其自身许可。
+  上参考 / 沿用了 EOD（拆字小组，3type/EOD, https://github.com/3type/EOD ）的实现，EOD 为独立开源项目，遵循其自身许可。
   本插件不含 EOD 自带的数据文件，结构数据来源见上文 cjk-decomp。
 
 ---
@@ -202,7 +202,7 @@ To regenerate:
 - The structure data comes from **cjk-decomp** (original compiler Gavin Grover, repository `github.com/amake/cjk-decomp`), and this project uses the **Apache License 2.0** option among the available licenses.
 - When distributing, please include the full Apache-2.0 license text (`LICENSE-APACHE-2.0.txt`) and this repository's `THIRD_PARTY_NOTICES.md` (which contains the data provenance and the notice that the data was "modified from text into pdata").
 - With Apache-2.0, the plugin's source code may remain closed-source without being bound by a copyleft license.
-- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (拆字小组, 3type/EOD), an independent open-source project governed by its own license. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
+- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (Explosive Ordnance Disposal , 3type/EOD, https://github.com/3type/EOD ), an independent open-source project governed by its own license. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
 
 ---
 
