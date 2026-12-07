@@ -1,4 +1,4 @@
-# RadicalReuse · 部首复用
+# 部首复用
 
 一个 Glyphs 3 插件：按汉字的部件结构（IDS）查找**同构字**，把参考字的笔画直接复制进当前编辑框，并可实时缩放、旋转、居中、变换与「折线化变体」。
 适合做中文字库时，从已有的字里「借」笔画部首来拼字——同结构的字，笔画部首形态往往可以直接复用。
@@ -95,6 +95,9 @@
 - 结构数据来自 **cjk-decomp**（原始编译者 Gavin Grover，仓库 `github.com/amake/cjk-decomp`），本项目采用其中的 **Apache License 2.0** 授权方式。
 - 分发时请随包附上 Apache-2.0 许可证全文（`LICENSE-APACHE-2.0.txt`）与本仓库的 `THIRD_PARTY_NOTICES.md`（含数据来源与「由文本改写为 pdata」的修改说明）。
 - 采用 Apache-2.0 后，插件源码可保持闭源，不受传染性许可约束。
+- 本项目在 IDS 结构的读取与比对函数（`get_eod_tools` 的 `get_formula` / `is_sibling` / `zi`）
+  上参考 / 沿用了 EOD（拆字小组，3type/EOD）的实现，EOD 为独立开源项目，遵循其自身许可。
+  本插件不含 EOD 自带的数据文件，结构数据来源见上文 cjk-decomp。
 
 ---
 
@@ -106,69 +109,63 @@
 
 # RadicalReuse
 
-A Glyphs 3 plugin: finds **homomorphic glyphs** by the component structure (IDS) of Chinese characters, copies strokes from a reference glyph directly into the current edit view, and offers real-time scaling, rotation, centering, transforms, and a "polyline variant".
-
-It is made for building CJK fonts — "borrowing" strokes and radicals from existing glyphs to assemble characters; characters that share the same structure often let you reuse their stroke and radical forms directly.
-
-The plugin comes in a Free version, a Single (current-feature) version, and a Long-term Support version (extended features added later).
+A Glyphs 3 plugin: it finds **homomorphic glyphs** by the component structure (IDS) of Chinese characters, copies the strokes of a reference glyph directly into the current edit view, and supports real-time scaling, rotation, centering, transformation, and "polyline variant". It is designed for CJK font work — "borrowing" strokes and radicals from existing characters to assemble new ones; for characters sharing the same structure, the forms of strokes and radicals can often be reused as-is. The plugin comes in a Free edition, a Single edition (current features), and a Long-term Support edition (extended features added later).
 
 ## Version Notes
 
-- **Free: covers the vast majority of the plugin's features, already extremely convenient for reusing radicals to build glyphs.
-- **Single (paid): adds position control on top of the Free version — sidebar scale selection and position transform.
-- **Long-term Support (paid): handy features the author uses frequently in daily design, plus future extended features; buy once, long-term support.
+- **Free edition**: already covers the vast majority of this plugin's features, making radical reuse for creating characters extremely convenient.
+- **Single edition (paid)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
+- **Long-term Support edition (paid)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
 
-The paid version currently adds only a few features, but very practical ones. You can start with the Free version (perpetually valid).
-If you would like to support the author's development, scan the QR code to purchase and note your email address and machine ID; the certificate will be sent to your email.
+The paid editions currently add only a few features, but they are quite practical. You may start with the Free edition (valid long term). If you would like to support the author's development, scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
+
 ---
 
 ## Features
 
 ### Reference Glyph List (opened with the "eye" button)
 
-- **Card grid**: browse all homomorphic glyphs of the current character; click a card to select it, and **marquee-select strokes** on the card to copy them into the edit view. Enclosing any single point on a stroke selects the whole stroke.
-- **Glyphs per page**: `3 / 30 / 60`. With `3`, a single vertical column with enlarged cells, convenient for zooming in on details.
-- **Find box**: type Chinese characters directly, or use Unicode code points — `3626`, `U+3626`, `u400E`, `uni400E`, `0x3626`, `\u3626`; multiple entries may be separated by spaces or commas.
-- **Clear / Previous / Next** to page through.
+- **Card grid**: browse all homomorphic glyphs of the current character; click a card to select it, and you can **marquee-select strokes** on the card to copy them into the edit view. Framing any single point on a stroke selects the entire stroke.
+- **Glyphs per page**: `3 / 30 / 60`. When `3` is selected, the layout becomes a single column arranged vertically with enlarged cells, making it easy to zoom in and inspect details.
+- **Search box**: you can type Chinese characters directly, and it also supports Unicode code points — `3626`, `U+3626`, `u400E`, `uni400E`, `0x3626`, `\u3626`; multiple entries can be mixed with spaces/commas.
+- **Clear / Previous Page / Next Page** for paging through results.
 
 ### Sidebar Panel
 
-- **Reference source**: `Current Font` (the glyph being edited) or `Loaded Font` (an external font file), chosen via "Load Font".
-- **Homomorphic count**: default `20`.
-- **Transform**: four sliders and value fields — scale, rotate, X, Y — applied in real time to the strokes just copied.
-- **Undo / Reset Transform / Apply**: clicking "Apply" ends the plugin's control over this batch of strokes, so undo and transforms no longer affect them; marquee-selecting and copying again re-enables it.
-- **Center X / Center Y**: treat all paths in the edit view as one whole and center them along the X or Y axis (higher permission tier).
-- **Scale to**: `88 / 82 / 73` presets, selectable from the dropdown or entered manually as a percentage; `+` saves the entered value as a new preset, `-` deletes the current preset (higher permission tier).
-- **Variant**: a `0–100%` strength slider that "polyline-izes" the current character's curves in real time, extrapolating only the control points with the node count unchanged; clicking "Apply" bakes the result into the current character (higher permission tier).
+- **Reference glyph source**: `Current Font` (the character being edited) or `Load Font` (an external font file); click "Load Font" to choose.
+- **Number of homomorphic glyphs**: default `20`.
+- **Transform**: four sliders + numeric fields for scale, rotation, X, and Y, applied in real time to the just-copied strokes.
+- **Undo / Reset Transform / Apply**: clicking "Apply" ends the plugin's control over this batch of strokes, so Undo and Transform no longer affect them; marquee-selecting and copying again re-enables control.
+- **Center X / Center Y**: treat all paths in the edit view as a whole and center them along the X axis or Y axis (higher permission level).
+- **Scale to**: three presets `88 / 82 / 73`; choose from the drop-down or type a percentage manually; `+` saves the entered value as a new preset, `-` deletes the current preset (higher permission level).
+- **Variant**: a `0–100%` strength slider that turns the current character's curves into a "polyline" in real time, extrapolating only the control points while keeping the node count unchanged; clicking "Apply" bakes the result into the current character (higher permission level).
 
 ---
 
 ## Installation
 
-Double-click `RadicalReuse.glyphsPlugin` to install.
+Double-click RadicalReuse.glyphsPlugin to install.
 
 ---
 
 ## File Structure
 
-```
-RadicalReuse.glyphsPlugin/            # Shows as a single file in Finder
-└── Contents/
-    ├── Info.plist
-    ├── MacOS/
-    │   └── plugin                    # Shipped with the SDK template, no changes needed
-    └── Resources/
-        ├── plugin.py                 # Shell file (entry point)
-        ├── corefile.py               # Main logic
-        ├── dataset/                  # Data must be downloaded separately
-        └── THIRD_PARTY_NOTICES.md
-```
+`RadicalReuse.glyphsPlugin/            # displays as a single file in Finder`\
+`└── Contents/`\
+`    ├── Info.plist`\
+`    ├── MacOS/`\
+`    │   └── plugin                    # included with the SDK template, no changes needed`\
+`    └── Resources/`\
+`        ├── plugin.py                 # shell file (entry point)`\
+`        ├── corefile.py               # main logic`\
+`        ├── dataset/                  # data must be downloaded separately`\
+`        └── THIRD_PARTY_NOTICES.md`
 
 ---
 
 ## Data Files (dataset)
 
-The `dataset/` folder holds several `idsDict_*.pdata` files (structural dictionaries in gzip + pickle format). The plugin **reads and merges them one by one** at startup, supporting splitting by language and adding or removing files as needed.
+The `dataset/` folder holds one or more `idsDict_*.pdata` files (structure dictionaries in gzip + pickle format). At startup the plugin **reads and merges them one by one**, supporting splitting by language and on-demand addition/removal.
 
 | File | Coverage | Characters |
 | --- | --- | --- |
@@ -176,10 +173,9 @@ The `dataset/` folder holds several `idsDict_*.pdata` files (structural dictiona
 | `idsDict_TC.pdata` | Traditional Chinese common (Big5) | 13,061 |
 | `idsDict_JP.pdata` | Japanese common (JIS X 0208) | 6,356 |
 | `idsDict_KR.pdata` | Korean common (KS X 1001) | 4,620 |
-| `idsDict_Ext.pdata` | Extensions A/B/C/D + Compatibility + radicals and strokes + rare characters | 58,340 |
+| `idsDict_Ext.pdata` | Extensions A/B/C/D + compatibility area + radicals and strokes + rare characters | 58,340 |
 
-After merging and deduplication there are **74,751** characters in total (shared characters appear in multiple files). The Ext file is large, so place it only as needed.
-Download: get the `idsDict_split` archive from Releases, download as needed, and load it once in the app.
+After merging and de-duplication, there are **74,751** characters in total (characters shared across sets appear repeatedly in multiple files). The Ext table is fairly large, so you may place it as needed. Download: get the idsDict_split archive from the releases, download what you need, and load it once in the software.
 
 ---
 
@@ -187,15 +183,13 @@ Download: get the `idsDict_split` archive from Releases, download as needed, and
 
 `idsDict_datatool/` contains the data source, generation scripts, and documentation:
 
-```
-idsDict_datatool/
-├── README.md                     Generation notes, commands, license compliance
-├── cjk-decomp.txt                Original data source
-├── split_ids_dict_by_lang.py     Generates this project's 5 split pdata files
-├── make_ids_from_cjkdecomp.py    Single-file variant using the same algorithm
-├── THIRD_PARTY_NOTICES.md        Attribution notice
-└── idsDict_split/                The 5 finished .pdata files
-```
+`idsDict_datatool/`\
+`├── README.md                     generation notes, commands, license compliance`\
+`├── cjk-decomp.txt                original data source`\
+`├── split_ids_dict_by_lang.py     generates this project's 5 split pdata files`\
+`├── make_ids_from_cjkdecomp.py    single-file version using the same algorithm`\
+`├── THIRD_PARTY_NOTICES.md        attribution notice`\
+`└── idsDict_split/                the 5 finished .pdata files`
 
 To regenerate:
 
@@ -205,13 +199,14 @@ To regenerate:
 
 ## Third-Party Data and Licensing
 
-- The structural data comes from **cjk-decomp** (original compiler Gavin Grover; repository `github.com/amake/cjk-decomp`). This project uses its **Apache License 2.0** licensing option.
-- When distributing, include the full Apache-2.0 license text (`LICENSE-APACHE-2.0.txt`) and this repository's `THIRD_PARTY_NOTICES.md` (with the data source and a note that the data was "rewritten from text into pdata").
-- Under Apache-2.0, the plugin source can remain closed-source, free from copyleft requirements.
+- The structure data comes from **cjk-decomp** (original compiler Gavin Grover, repository `github.com/amake/cjk-decomp`), and this project uses the **Apache License 2.0** option among the available licenses.
+- When distributing, please include the full Apache-2.0 license text (`LICENSE-APACHE-2.0.txt`) and this repository's `THIRD_PARTY_NOTICES.md` (which contains the data provenance and the notice that the data was "modified from text into pdata").
+- With Apache-2.0, the plugin's source code may remain closed-source without being bound by a copyleft license.
+- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (拆字小组, 3type/EOD), an independent open-source project governed by its own license. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
 
 ---
 
-## Environment
+## Requirements
 
 - Glyphs 3 (macOS)
-- Reading an external font's original outlines requires `fontTools`; when it is absent, the plugin automatically falls back to the system font API.
+- Reading the raw outlines of external fonts requires `fontTools`; when it is missing, the plugin automatically falls back to the system font interface.
