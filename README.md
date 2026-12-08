@@ -126,8 +126,8 @@ A Glyphs 3 plugin: it finds **homomorphic glyphs** by the component structure (I
 ## Version Notes
 
 - **Free edition**: already covers the vast majority of this plugin's features, making radical reuse for creating characters extremely convenient.
-- **Single edition (paid,USD30)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
-- **Long-term Support edition (paid,USD80)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
+- **Single edition (paid,RMB200)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
+- **Long-term Support edition (paid,RMB500)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
 
 The paid editions currently add only a few features, but they are quite practical. You may start with the Free edition (valid long term). If you would like to support the author's development, scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
 
