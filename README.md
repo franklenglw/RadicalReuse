@@ -115,7 +115,7 @@
 
 ## 环境
 
-- Glyphs 3（macOS）
+- Glyphs 3（macOS）,python 3.11.9
 
 Video：https://www.bilibili.com/video/BV1fgkRzGE4k/
 
@@ -229,4 +229,5 @@ Known residual: characters recorded with `w` (containment), such as 街 and 班,
 
 ## Requirements
 
-- Glyphs 3 (macOS)
+- Glyphs 3 (macOS),python 3.11.9
+
