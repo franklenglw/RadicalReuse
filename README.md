@@ -1,17 +1,17 @@
 # 部首复用
 视频地址：https://www.bilibili.com/video/BV1fgkRzGE4k/
 
-一个 Glyphs 3 插件：按汉字的部件结构（IDS）查找**同构字**，把参考字的笔画直接复制进当前编辑框，并可实时缩放、旋转、居中、变换与「折线化变体」。
-适合做中文字库时，从已有的字里「借」笔画部首来拼字——同结构的字，笔画部首形态往往可以直接复用。
-这个插件分免费版、单版（当前功能）和长期支持版（后期加的扩展功能）。
+## 前言
+汉字的字体设计是个耗时的大工程。现有的专业字库设计软件Glyphs，在汉字设计上欠缺不少，不是没有技术手段，而是从事这个职业的人比较少，而用Glyphs的人中专注汉字设计的功能开发就更少了，这就造成这款软件在汉字设计上的缺憾。Glyphs在汉字设计中有个"部件“功能可以用，但是设计部件本身又会耗费很多时间，而当这个部件用到具体字的时候，还要经过反复修改才能使用，因为不同字的构造仍有差异。反复把时间耗费在了基础工作上。所以，原来我在设计到一定数量的部件时就不再设计部件，而是复用笔画部首来绕过耗时的部件设计，节省了更多的时间。编辑这个插件，就是为了绕过设计部件的工序，直接从设计好的字中复用笔画和偏旁部首，设计的字越多，可用的就越多。结合设计中感觉很多耗时的地方，用插件来加快完成这些重复性高又耗时的工序，让字体设计不再那么折磨人，让字体设计变得更轻松愉悦，才是这个工作的本意。
+数据源方面，我选的是cjk-decomp的数据，cjk-decomp 是「同向二分」分解，真实的左中右、上中下常被记成同向的左右或上下。虽然使用了结构归一化把很多数据进行了修正，效果已不输于用CHISE数据源制作的pdata，但仍有漏网之鱼（网上使用CHISE制作的pdata也会有这个问题），未能尽善尽美。
+
 
 ## 版本说明
 
-- **免费版**：已涵盖本插件的绝大部分功能，对于复用部首来造字已极为便利。
-- **单版（付费版,200元）**：在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
-- **长期支持版（付费版，500元）**：作者日常设计中频繁使用的小功能以及将来的扩展功能，一次购买，长期支持。
+- **免费版**：这个插件的免费版已经涵盖了大部分功能，界面上简单，而界面之后，是插件把耗时重复的工序完成后的呈现（分析字形、找同构字、找部首、拆字、按字形分类、最终供你选笔画或部首），已经足够你使用。谨以此免费版，献给默默耕耘的字体设计师。
+- **单版（付费版,200元）**：付费的单版本（长期有效）提供了灵活操控的面板模块。在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
+- **长期支持版（付费版，500元）**：包括了单版本的功能和作者设计时频繁使用的小功能（一些功能，当前一些免费脚本也可以完成，你可以在官方插件管理器中找，用免费脚本完全可以弥补一下这块）以及预留长期开发拓展功能。一次购买，长期支持。
 
-付费版当前增加的功能不多，但很实用。可先使用免费版（长期有效）。
 如果愿意支持作者的开发，可扫码购买，留言备注上邮箱地址和机器ID，证书会发你的邮箱里。
 
 ---
@@ -115,21 +115,25 @@
 
 ## 环境
 
-- Glyphs 3（macOS）,python 3.11.9
+- Glyphs 3（macOS），python 3.11.9
 
-Video：https://www.bilibili.com/video/BV1fgkRzGE4k/
+
 
 # RadicalReuse
 
-A Glyphs 3 plugin: it finds **homomorphic glyphs** by the component structure (IDS) of Chinese characters, copies the strokes of a reference glyph directly into the current edit view, and supports real-time scaling, rotation, centering, transformation, and "polyline variant". It is designed for CJK font work — "borrowing" strokes and radicals from existing characters to assemble new ones; for characters sharing the same structure, the forms of strokes and radicals can often be reused as-is. The plugin comes in a Free edition, a Single edition (current features), and a Long-term Support edition (extended features added later).
+## Preface
+
+Chinese character font design is a large, time-consuming undertaking. The existing professional type-design software Glyphs falls short in many respects for Chinese character design — not for lack of technical means, but because relatively few people work in this profession, and among those who use Glyphs, even fewer focus on developing features for Chinese character design; this is what leaves the software deficient in this area. Glyphs does offer a "component" feature that can be used in Chinese character design, but designing the components themselves also consumes a great deal of time, and when such a component is applied to a specific character it still has to be revised repeatedly before it can be used, because the structures of different characters still differ. Again and again, time was spent on basic work. So once I had designed a certain number of components, I stopped designing components and instead reused strokes and radicals to bypass the time-consuming component design, which saved much more time. Editing this plugin is precisely about bypassing the component-design step and reusing strokes and radicals directly from already-designed characters — the more characters you design, the more become available. Drawing on all the time-consuming spots I noticed during design, using the plugin to speed through these highly repetitive and time-consuming steps, so that font design is no longer so torturous and becomes easier and more enjoyable — that is the true purpose of this work.
+
+As for the data source, I chose the data from cjk-decomp. cjk-decomp uses "same-direction binary" decomposition, so true left-middle-right and top-middle-bottom structures are often recorded as same-direction left-right or top-bottom. Although structure normalization was applied to correct a great deal of the data, and the result is already no worse than the pdata made from the CHISE data source, some still slip through (pdata made from CHISE online has the same problem), so it is not perfect.
 
 ## Version Notes
 
-- **Free edition**: already covers the vast majority of this plugin's features, making radical reuse for creating characters extremely convenient.
-- **Single edition (paid,RMB200)**: adds position-control features on top of the Free edition, enabling the sidebar's scale selection and position transformation.
-- **Long-term Support edition (paid,RMB500)**: the small utilities the author uses frequently in daily design work, plus future extended features — buy once, support long term.
+- **Free edition**: The free edition of this plugin already covers most of its features, and the interface is simple; behind the interface is what the plugin presents after completing the time-consuming, repetitive steps (analyzing glyph shapes, finding homomorphic characters, finding radicals, decomposing characters, classifying by glyph shape, and finally letting you choose strokes or radicals) — already enough for you to use. This free edition is dedicated to the font designers who work quietly and diligently.
+- **Single edition (paid, RMB 200)**: The paid Single edition (valid long term) provides flexible panel modules. On top of the Free edition it adds position-control features, allowing use of the sidebar's scale selection and position transformation.
+- **Long-term Support edition (paid, RMB 500)**: Includes the features of the Single edition and the small utilities the author uses frequently in design work (some of these can also be done by some free scripts available today — you can find them in the official plugin manager, and free scripts can fully make up for this area), as well as reserved long-term development and extended features. Buy once, support long term.
 
-The paid editions currently add only a few features, but they are quite practical. You may start with the Free edition (valid long term). If you would like to support the author's development, scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
+If you would like to support the author's development, you can scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
 
 ---
 
@@ -223,11 +227,10 @@ Known residual: characters recorded with `w` (containment), such as 街 and 班,
 - The structure data comes from **cjk-decomp** (original compiler Gavin Grover, repository `github.com/amake/cjk-decomp`), and this project uses the **Apache License 2.0** option among the available licenses.
 - When distributing, please include the full Apache-2.0 license text (`LICENSE-APACHE-2.0.txt`) and this repository's `THIRD_PARTY_NOTICES.md` (which contains the data provenance, the notice that the data was "modified from text into pdata", and the "structure normalization" notice).
 - With Apache-2.0, the plugin's source code may remain closed-source without being bound by a copyleft license.
-- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (Explosive Ordnance Disposal, 3type/EOD, https://github.com/3type/EOD ), an independent open-source project governed by its own license, and has modified it: a "top-level structural symbol must match" consistency check was added to `is_sibling`. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
+- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (3type/EOD, https://github.com/3type/EOD ), an independent open-source project governed by its own license, and has modified it: a "top-level structural symbol must match" consistency check was added to `is_sibling`. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
 
 ---
 
 ## Requirements
 
-- Glyphs 3 (macOS),python 3.11.9
-
+- Glyphs 3 (macOS), python 3.11.9
