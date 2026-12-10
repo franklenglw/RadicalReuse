@@ -9,8 +9,8 @@
 ## 版本说明
 
 - **免费版**：这个插件的免费版已经涵盖了大部分功能，界面上简单，而界面之后，是插件把耗时重复的工序完成后的呈现（分析字形、找同构字、找部首、拆字、按字形分类、最终供你选笔画或部首），已经足够你使用。谨以此免费版，献给默默耕耘的字体设计师。
-- **单版（付费版,200元）**：付费的单版本（长期有效）提供了灵活操控的面板模块。在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
-- **长期支持版（付费版，500元）**：包括了单版本的功能和作者设计时频繁使用的小功能（一些功能，当前一些免费脚本也可以完成，你可以在官方插件管理器中找，用免费脚本完全可以弥补一下这块）以及预留长期开发拓展功能。一次购买，长期支持。
+- **基础版（付费版,200元）**：付费的基础版（长期有效）提供了灵活操控的面板模块。在免费版基础上增加了位置控制功能，可使用侧边栏的缩放选择、位置变换。
+- **高级版（付费版，500元）**：包括了基础版的功能和作者设计时频繁使用的小功能（一些功能，当前一些免费脚本也可以完成，你可以在官方插件管理器中找，用免费脚本完全可以弥补一下这块）以及预留长期开发拓展功能。一次购买，长期支持。
 
 如果愿意支持作者的开发，可扫码购买，留言备注上邮箱地址和机器ID，证书会发你的邮箱里。
 
@@ -130,8 +130,8 @@ As for the data source, I chose the data from cjk-decomp. cjk-decomp uses "same-
 ## Version Notes
 
 - **Free edition**: The free edition of this plugin already covers most of its features, and the interface is simple; behind the interface is what the plugin presents after completing the time-consuming, repetitive steps (analyzing glyph shapes, finding homomorphic characters, finding radicals, decomposing characters, classifying by glyph shape, and finally letting you choose strokes or radicals) — already enough for you to use. This free edition is dedicated to the font designers who work quietly and diligently.
-- **Single edition (paid, RMB 200)**: The paid Single edition (valid long term) provides flexible panel modules. On top of the Free edition it adds position-control features, allowing use of the sidebar's scale selection and position transformation.
-- **Long-term Support edition (paid, RMB 500)**: Includes the features of the Single edition and the small utilities the author uses frequently in design work (some of these can also be done by some free scripts available today — you can find them in the official plugin manager, and free scripts can fully make up for this area), as well as reserved long-term development and extended features. Buy once, support long term.
+- **Basic edition (paid, RMB 200)**: The paid Basic edition (valid long term) provides flexible panel modules. On top of the Free edition it adds position-control features, allowing use of the sidebar's scale selection and position transformation.
+- **Advanced edition (paid, RMB 500)**: Includes the features of the Basic edition and the small utilities the author uses frequently in design work (some of these can also be done by some free scripts available today — you can find them in the official plugin manager, and free scripts can fully make up for this area), as well as reserved long-term development and extended features. Buy once, support long term.
 
 If you would like to support the author's development, you can scan the QR code to purchase; leave a note with your email address and machine ID, and the certificate will be sent to your email.
 
