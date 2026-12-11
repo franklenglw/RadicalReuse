@@ -3,7 +3,7 @@
 
 ## 前言
 汉字的字体设计是个耗时的大工程。现有的专业字库设计软件Glyphs，在汉字设计上欠缺不少，不是没有技术手段，而是从事这个职业的人比较少，而用Glyphs的人中专注汉字设计的功能开发就更少了，这就造成这款软件在汉字设计上的缺憾。Glyphs在汉字设计中有个"部件“功能可以用，但是设计部件本身又会耗费很多时间，而当这个部件用到具体字的时候，还要经过反复修改才能使用，因为不同字的构造仍有差异。反复把时间耗费在了基础工作上。所以，原来我在设计到一定数量的部件时就不再设计部件，而是复用笔画部首来绕过耗时的部件设计，节省了更多的时间。编辑这个插件，就是为了绕过设计部件的工序，直接从设计好的字中复用笔画和偏旁部首，设计的字越多，可用的就越多。结合设计中感觉很多耗时的地方，用插件来加快完成这些重复性高又耗时的工序，让字体设计不再那么折磨人，让字体设计变得更轻松愉悦，才是这个工作的本意。
-数据源方面，我选的是cjk-decomp的数据，cjk-decomp 是「同向二分」分解，真实的左中右、上中下常被记成同向的左右或上下。虽然使用了结构归一化把很多数据进行了修正，效果已不输于用CHISE数据源制作的pdata，但仍有漏网之鱼（网上使用CHISE制作的pdata也会有这个问题），未能尽善尽美。
+数据源方面，我选的是cjk-decomp的数据，cjk-decomp 是「同向二分」分解，真实的左中右、上中下常被记成同向的左右或上下。虽然使用了结构归一化把很多数据进行了修正，效果已不逊于用CHISE数据源制作的pdata，但仍有漏网之鱼（网上使用CHISE制作的pdata也会有这个问题），未能尽善尽美。然而，使用cjk-decomp生成的pdata 涵盖了74751字，插件中的结构解析数据更全面，不容易出现找不到相同结构字的情况。
 
 
 ## 版本说明
@@ -109,7 +109,7 @@
 - 采用 Apache-2.0 后，插件源码可保持闭源，不受传染性许可约束。
 - 本项目在 IDS 结构的读取与比对函数（`get_eod_tools` 的 `get_formula` / `is_sibling` / `zi`）
   上参考 / 沿用了 EOD（拆字小组，3type/EOD, https://github.com/3type/EOD ）的实现，并做了修改：为 `is_sibling` 增加了「顶层结构符必须一致」的一致性校验。EOD 为独立开源项目，遵循其自身许可。
-  本插件不含 EOD 自带的数据文件，结构数据来源见上文 cjk-decomp。
+  本插件不含 EOD 自带的数据文件（通过 datatool-idsDict.py 生成的 idsDict.pdata 共涵盖 ‌27570 个字‌），结构数据来源见上文 cjk-decomp（通过cjk-decomp生成的pdata共涵盖74751字 ）。
 
 ---
 
@@ -125,7 +125,7 @@
 
 Chinese character font design is a large, time-consuming undertaking. The existing professional type-design software Glyphs falls short in many respects for Chinese character design — not for lack of technical means, but because relatively few people work in this profession, and among those who use Glyphs, even fewer focus on developing features for Chinese character design; this is what leaves the software deficient in this area. Glyphs does offer a "component" feature that can be used in Chinese character design, but designing the components themselves also consumes a great deal of time, and when such a component is applied to a specific character it still has to be revised repeatedly before it can be used, because the structures of different characters still differ. Again and again, time was spent on basic work. So once I had designed a certain number of components, I stopped designing components and instead reused strokes and radicals to bypass the time-consuming component design, which saved much more time. Editing this plugin is precisely about bypassing the component-design step and reusing strokes and radicals directly from already-designed characters — the more characters you design, the more become available. Drawing on all the time-consuming spots I noticed during design, using the plugin to speed through these highly repetitive and time-consuming steps, so that font design is no longer so torturous and becomes easier and more enjoyable — that is the true purpose of this work.
 
-As for the data source, I chose the data from cjk-decomp. cjk-decomp uses "same-direction binary" decomposition, so true left-middle-right and top-middle-bottom structures are often recorded as same-direction left-right or top-bottom. Although structure normalization was applied to correct a great deal of the data, and the result is already no worse than the pdata made from the CHISE data source, some still slip through (pdata made from CHISE online has the same problem), so it is not perfect.
+As for the data source, I chose the data from cjk-decomp. cjk-decomp uses "same-direction binary" decomposition, so true left-middle-right and top-middle-bottom structures are often recorded as same-direction left-right or top-bottom. Although structure normalization was applied to correct a great deal of the data, and the result is already no worse than the pdata made from the CHISE data source, some still slip through (pdata made from CHISE online has the same problem), so it is not perfect. But, pdata from cjk-decomp covers 74751 glyphs, which make the structure decomposition in the plugin more comprehansive.
 
 ## Version Notes
 
@@ -227,7 +227,7 @@ Known residual: characters recorded with `w` (containment), such as 街 and 班,
 - The structure data comes from **cjk-decomp** (original compiler Gavin Grover, repository `github.com/amake/cjk-decomp`), and this project uses the **Apache License 2.0** option among the available licenses.
 - When distributing, please include the full Apache-2.0 license text (`LICENSE-APACHE-2.0.txt`) and this repository's `THIRD_PARTY_NOTICES.md` (which contains the data provenance, the notice that the data was "modified from text into pdata", and the "structure normalization" notice).
 - With Apache-2.0, the plugin's source code may remain closed-source without being bound by a copyleft license.
-- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (3type/EOD, https://github.com/3type/EOD ), an independent open-source project governed by its own license, and has modified it: a "top-level structural symbol must match" consistency check was added to `is_sibling`. This plugin does not include EOD's own data files; see the cjk-decomp source above for the structure data.
+- For the IDS structure reading and comparison functions (`get_eod_tools`'s `get_formula` / `is_sibling` / `zi`), this project references / adapts the implementation of EOD (3type/EOD, https://github.com/3type/EOD ), an independent open-source project governed by its own license, and has modified it: a "top-level structural symbol must match" consistency check was added to `is_sibling`. This plugin does not include EOD's own data files(including ‌27570 glyphs); see the cjk-decomp source above for the structure data(including ‌74751 glyphs).
 
 ---
 
