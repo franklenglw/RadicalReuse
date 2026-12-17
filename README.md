@@ -1,5 +1,5 @@
 ![Image](https://github.com/franklenglw/RadicalReuse/blob/main/image1.png)  
-
+![Image](https://github.com/franklenglw/RadicalReuse/blob/main/image2.png)  
 # 部首复用
 视频地址：https://www.bilibili.com/video/BV1fgkRzGE4k/
 
